@@ -25,6 +25,13 @@
 - 17:23 — Dossier built twice, byte-identical
   (sha256 656c9b3c…); `makefun check`: 5 passed / 1 failed (transcripts_present,
   bundle at submit) / 17 skipped / 3 at submission. Commit c79ccea.
+- 18:10 — Yuko 7091 (Hinata 7088): PERBAIKI DULU, revisi minimal (a) tekstur/
+  bloom + bayangan karakter, (b) frame 2 zoom jaring/lonceng, (c) isi About
+  repo; batas keras 19:30 WIB. ACK seq 7092, revisi langsung dikerjakan.
+  paint.js: brushwork + grain + bloom + bayangan; shots.js: frame 2 kamera
+  {x:167, y:110, zoom:1.15} + chip ikut kamera, puzzle y 30→60. 4 frame
+  di-capture ulang + diverifikasi mata; dossier R1 586,861 B (sha b41a4346…),
+  2 run byte-identik.
 
 ## Design decisions
 

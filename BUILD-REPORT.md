@@ -20,25 +20,38 @@ in the coiled net repairs the snapped bell rope, Pak Darma remembers what she tr
 - GitHub: `adeqaila/dermaga-fajar-point-click` (to be created, after the bounty opened).
 - Anchor: `29bdfdc2c68dc35f68c2eab819903f3df54f09c9`, drand round 34611767.
 - Code commit: `c79cceaa86fc1da17539ef8ea9588127e6ba3985` ("Dermaga Fajar — slot 1 Point and Click").
+- Revision R1 commit: `c6973d5a18534420300e9045e45e53cdd2b5343f` (Yuko 7091: tekstur/bloom/bayangan, frame 2 zoom, chip ikut kamera).
 - LICENSE: MIT.
 
-## Dossier
+## Revision R1 (Yuko 7091, Hinata 7088 — peluang rendah–sedang, PERBAIKI DULU)
 
-- `main.ts` (Node 22 stdlib, `buildDossier`) run twice with `MAKEFUN_OUTPUT_DIR`:
+- (a) Pass tekstur/bloom + bayangan karakter: `brushwork()` (170 goresan seeded di
+  langit/laut/dermaga), grain 260→420, halo matahari + bloom lonceng + bloom laut,
+  bayangan kontak di kaki Mira/Darma + bawah lambung perahu.
+- (b) Frame 2 dibedakan: Mira di jaring (kait masih di gulungan), kamera zoom
+  jaring/lonceng `{x:167, y:110, zoom:1.15}`; chip hotspot ikut kamera agar menempel
+  di hotspot yang di-zoom (juga memperbaiki puzzle). Puzzle kamera y 30→60 agar
+  chip jaring tidak tertutup dialogue bar.
+- (c) Deskripsi About repo diisi (via browser, saat re-upload).
+- Batas keras: revisi selesai sebelum 19:30 WIB, submit ≤20:00 WIB ronde 21:00.
+
+## Dossier (R1)
+
+- `main.ts` run twice with `MAKEFUN_OUTPUT_DIR`:
   both runs byte-identical, sha256
-  `656c9b3c4098e009aa7eb5ef21f4a78cfaad3f50c8abc9830683bf3720e297fc`.
-- Dossier: 549,109 B (cap 1,572,864 B).
-- `game/`: 8 files, 41,344 B (cap 993 files / 48 MiB); `index.html` 800 B (cap 1 MiB).
+  `b41a434672858676bba19e6463413d08052cf657a8c8f3ba2edf3a3fe2db7ce8`.
+- Dossier: 586,861 B (cap 1,572,864 B).
+- `game/`: 8 files, 43,746 B (cap 993 files / 48 MiB); `index.html` 800 B (cap 1 MiB).
 - No symlinks. All references are files inside `game/`; no network.
 
 ## Screenshots (4, all 1280x800, all under 256 KiB)
 
 | file | bytes | sha256 |
 | --- | --- | --- |
-| 1-cover.jpg | 105,409 | `b263efdaaf059e3f58e3131c65e6f17d05938a7b44d48455c26a2a179eb85a42` |
-| 2-play.jpg | 103,364 | `0c55421164112d94acfe37c723db105ceffa969459740e878900235ae0d296b6` |
-| 3-puzzle.jpg | 86,382 | `65cea640ef220e845263ebed0113bbefc3e70821c033931cb9f13ab1299bd207` |
-| 4-end.jpg | 83,780 | `17f18a08c899db364b953cd8a5133057edbd158bb8628d61f103c8d192600089` |
+| 1-cover.jpg | 112,392 | `cd1a59f979c603e6368d1cb822e07d74eab95bfb50380c01c7b78a6fff59b3e5` |
+| 2-play.jpg | 110,964 | `516521849ad3569ee29307f90f7983671d96ecb4fe551323f62b35fa44e5f804` |
+| 3-puzzle.jpg | 93,984 | `ee0f6eada008271616a6326fc82dd44ecbb8b1eb184192bf624ca4ca1b6177b7` |
+| 4-end.jpg | 88,069 | `b724f4caaf430950f767869ca0d656df57341d2d9d615df1db5e22532a06a25d` |
 
 Staged from the real rules with `shots.json` (`?shot=cover|play|puzzle|end&seed=1`),
 captured in headless Chromium at 1280x800, converted to JPEG q82.
@@ -48,20 +61,23 @@ hotspots (Perahu Kayu / Jaring Tergulung / Lonceng Pasang), the dialogue line
 inventory strip holding exactly two objects (Botol Pesan, Kait Kuningan).
 HUD 24 px; hotspot chips 20 px; dialogue 22 px.
 
-## Local check (`makefun check`, kit CLI)
+## Local check (`makefun check`, kit CLI) — R1, commit c6973d5
 
-- 5 passed, 1 failed, 17 skipped, 3 checked at submission.
+- 6 passed, 1 failed, 16 skipped, 3 checked at submission.
 - The only failure is `transcripts_present`: no transcript bundle was given to the
   local check. The bundle is made at submit time from the recorded build session
   (the kit's `bundle` command), exactly as the check's own note directs.
 - Entry-point, dossier caps, screenshot caps and game limits all pass.
 - `repo_created_after_open` / `commit_in_repo`: pass once the repo is created on
   GitHub (after the opening) and this commit is pushed.
+- (v1 was 5 passed / 1 failed / 17 skipped / 3 at submission; R1 flips one
+  check from skip to pass.)
 
 ## Playtest (headless Chromium, seed 1)
 
 - Cover: rings 1/3, tide 04:59, score 3,090. Both inventory objects held, rope fixed.
-- Play: bottle found, hook still in the net, rope snapped, tide 04:58.
+- Play: bottle found, Mira at the net, hook still in the coil, rope snapped,
+  zoom jaring/lonceng, tide 04:58.
 - Puzzle: rope repaired, zoom on the bell, tide 04:59.
 - End: rings 3/3, "FAJAR TIBA", score 3,800, tide 05:00, boats returning.
 - Wrong order remembered: ringing the bell before the repair shows the snapped
