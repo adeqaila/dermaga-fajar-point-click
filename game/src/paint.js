@@ -45,6 +45,27 @@ export function createPainter(canvas) {
     return { scale, ox, oy };
   }
 
+  function brushwork(state) {
+    // Short visible strokes so the scene reads as gouache, not flat vector.
+    // Seeded, so the same seed always paints the same strokes.
+    const rnd = createRandom(state.seed + 101);
+    for (let i = 0; i < 70; i += 1) {
+      const y = 70 + rnd() * 220;
+      const x = rnd() * FIELD.width - 40;
+      stroke(ctx, x, y, 24 + rnd() * 56, rnd() > 0.5 ? 'rgba(232, 120, 79, 0.14)' : 'rgba(244, 214, 160, 0.12)', 4 + rnd() * 4, 1);
+    }
+    for (let i = 0; i < 60; i += 1) {
+      const y = 310 + rnd() * 210;
+      const x = rnd() * FIELD.width - 40;
+      stroke(ctx, x, y, 24 + rnd() * 56, rnd() > 0.5 ? 'rgba(120, 190, 205, 0.16)' : 'rgba(232, 225, 200, 0.12)', 4 + rnd() * 4, 1);
+    }
+    for (let i = 0; i < 40; i += 1) {
+      const y = 530 + rnd() * 180;
+      const x = rnd() * 500 - 200;
+      stroke(ctx, x, y, 120 + rnd() * 200, 'rgba(190, 140, 80, 0.12)', 5 + rnd() * 3, 1);
+    }
+  }
+
   function sky(state) {
     const g = ctx.createLinearGradient(0, 0, 0, 320);
     g.addColorStop(0, PALETTE.skyTop);
@@ -73,13 +94,13 @@ export function createPainter(canvas) {
       ctx.quadraticCurveTo(gu.x + gu.size / 2, gu.y - gu.size * 0.7, gu.x + gu.size, gu.y);
       ctx.stroke();
     }
-    // The sun, low and large, with a halo.
+    // The sun, low and large, with a strong halo (bloom).
     const sy = sunY(state);
-    const halo = ctx.createRadialGradient(SUN.x, sy, 10, SUN.x, sy, SUN.radius * 2.4);
-    halo.addColorStop(0, 'rgba(255, 154, 92, 0.55)');
+    const halo = ctx.createRadialGradient(SUN.x, sy, 10, SUN.x, sy, SUN.radius * 2.8);
+    halo.addColorStop(0, 'rgba(255, 154, 92, 0.7)');
     halo.addColorStop(1, 'rgba(255, 154, 92, 0)');
     ctx.fillStyle = halo;
-    ctx.fillRect(SUN.x - SUN.radius * 2.4, sy - SUN.radius * 2.4, SUN.radius * 4.8, SUN.radius * 4.8);
+    ctx.fillRect(SUN.x - SUN.radius * 2.8, sy - SUN.radius * 2.8, SUN.radius * 5.6, SUN.radius * 5.6);
     ctx.fillStyle = PALETTE.sunCore;
     ctx.beginPath();
     ctx.arc(SUN.x, sy, SUN.radius, 0, Math.PI * 2);
@@ -109,6 +130,11 @@ export function createPainter(canvas) {
       const bob = Math.sin(state.time * 1.3 + w.phase) * 3;
       stroke(ctx, w.x, w.y + bob, w.len, 'rgba(190, 225, 235, 0.5)', 3, 0.5);
     }
+    // Bloom: a soft pool of dawn light on the water under the sun.
+    ctx.fillStyle = 'rgba(232, 160, 106, 0.10)';
+    ctx.beginPath();
+    ctx.ellipse(SUN.x, 420, 190, 60, 0, 0, Math.PI * 2);
+    ctx.fill();
     // Returning boats after the win.
     if (state.boatsHome > 0) {
       for (let i = 0; i < state.boatsHome; i += 1) {
@@ -196,6 +222,11 @@ export function createPainter(canvas) {
     ctx.fill();
     ctx.fillStyle = PALETTE.boatTrim;
     ctx.fillRect(-120, -10, 242, 8);
+    // Contact shadow of the hull on the water, under the warm reflection.
+    ctx.fillStyle = 'rgba(10, 12, 30, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(0, 58, 118, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
     // Soft reflection under the hull.
     ctx.fillStyle = 'rgba(232, 195, 122, 0.18)';
     ctx.beginPath();
@@ -263,6 +294,12 @@ export function createPainter(canvas) {
     const { x, y } = PLACES.bell;
     ctx.save();
     ctx.translate(x, y);
+    // Bloom: warm light pooled behind the post and bell so the brass pops.
+    const bloom = ctx.createRadialGradient(0, -10, 6, 0, -10, 120);
+    bloom.addColorStop(0, 'rgba(255, 214, 138, 0.30)');
+    bloom.addColorStop(1, 'rgba(255, 214, 138, 0)');
+    ctx.fillStyle = bloom;
+    ctx.fillRect(-120, -130, 240, 240);
     // Post, thick and warm so it stands off the sea.
     ctx.fillStyle = '#6b4c2c';
     ctx.fillRect(-18, -96, 36, 172);
@@ -338,6 +375,11 @@ export function createPainter(canvas) {
     const bob = m.walkTo !== null ? Math.sin(state.time * 10) * 2 : 0;
     ctx.save();
     ctx.translate(m.x, m.y + bob);
+    // Contact shadow at her feet so she stands on the pier, not floats.
+    ctx.fillStyle = 'rgba(10, 12, 30, 0.30)';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 30, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
     // Oilskin coat.
     ctx.fillStyle = PALETTE.miraCoat;
     ctx.beginPath();
@@ -384,6 +426,11 @@ export function createPainter(canvas) {
     const { x, y } = PLACES.darma;
     ctx.save();
     ctx.translate(x, y);
+    // Contact shadow at his feet.
+    ctx.fillStyle = 'rgba(10, 12, 30, 0.30)';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 32, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = PALETTE.darmaCoat;
     ctx.beginPath();
     ctx.moveTo(-24, -62);
@@ -578,6 +625,7 @@ export function createPainter(canvas) {
     sky(state);
     sea(state);
     pier(state);
+    brushwork(state);
     boat(state);
     net(state);
     bellPost(state);
@@ -585,16 +633,18 @@ export function createPainter(canvas) {
     personMira(state);
     // Painted grain: faint seeded flecks over the whole scene.
     const rnd = createRandom(state.seed + 7);
-    for (let i = 0; i < 260; i += 1) {
-      ctx.fillStyle = rnd() > 0.5 ? 'rgba(255, 240, 210, 0.05)' : 'rgba(10, 12, 30, 0.06)';
+    for (let i = 0; i < 420; i += 1) {
+      ctx.fillStyle = rnd() > 0.5 ? 'rgba(255, 240, 210, 0.07)' : 'rgba(10, 12, 30, 0.08)';
       ctx.fillRect(rnd() * FIELD.width, rnd() * FIELD.height, 2 + rnd() * 5, 2 + rnd() * 3);
     }
-    ctx.setTransform(scale, 0, 0, scale, ox, oy);
     if (screen === SCREEN_TITLE) {
+      ctx.setTransform(scale, 0, 0, scale, ox, oy);
       titleCard(state);
       return;
     }
+    // Hotspot chips ride the camera so they sit on the zoomed hotspots.
     hotspotChips(state, o.hover || null);
+    ctx.setTransform(scale, 0, 0, scale, ox, oy);
     hud(state, o.best || 0);
     dialogue(state);
     inventory(state);

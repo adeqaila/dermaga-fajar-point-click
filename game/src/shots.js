@@ -29,8 +29,12 @@ export function stageShot(name, world) {
   const state = world;
   if (name === 'play') {
     at(state, 'boat');
+    // Mira steps to the net: the hook is still in the coil, the bell rope snapped.
+    state.mira.x = PLACES.miraNet.x;
+    state.mira.y = PLACES.miraNet.y;
+    state.mira.walkTo = null;
     settle(state, 1.2);
-    return { screen: screenOf(state), camera: { x: 0, y: 0, zoom: 1 } };
+    return { screen: screenOf(state), camera: { x: 167, y: 110, zoom: 1.15 } };
   }
   if (name === 'puzzle') {
     at(state, 'boat');
@@ -40,7 +44,7 @@ export function stageShot(name, world) {
     state.mira.y = PLACES.miraBell.y;
     state.mira.walkTo = null;
     settle(state, 0.4);
-    return { screen: screenOf(state), camera: { x: 320, y: 30, zoom: 1.35 } };
+    return { screen: screenOf(state), camera: { x: 320, y: 60, zoom: 1.35 } };
   }
   if (name === 'end') {
     at(state, 'boat');
